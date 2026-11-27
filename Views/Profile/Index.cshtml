@@ -1,0 +1,48 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+<div class="row">
+    <div class="col-md-5 mb-4">
+        <h3>Datos del perfil</h3>
+        <div class="card">
+            <div class="card-body">
+                <p><strong>Nombre:</strong> @Model.FullName</p>
+                <p><strong>Correo:</strong> @Model.Email</p>
+                <p><strong>Rol(es):</strong> @string.Join(", ", Model.Roles)</p>
+                <p><strong>Estado:</strong> @(Model.IsActive ? "Activa" : "Deshabilitada")</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <h3>Cambiar contraseña</h3>
+        <form asp-action="ChangePassword" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="ChangePassword.CurrentPassword" class="form-label"></label>
+                <input asp-for="ChangePassword.CurrentPassword" class="form-control" />
+                <span asp-validation-for="ChangePassword.CurrentPassword" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ChangePassword.NewPassword" class="form-label"></label>
+                <input asp-for="ChangePassword.NewPassword" class="form-control" />
+                <span asp-validation-for="ChangePassword.NewPassword" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ChangePassword.ConfirmNewPassword" class="form-label"></label>
+                <input asp-for="ChangePassword.ConfirmNewPassword" class="form-control" />
+                <span asp-validation-for="ChangePassword.ConfirmNewPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Actualizar contraseña</button>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AutoCare | Mantenimiento Automotriz</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+            :root {
+                --ac-primary: #2563eb;
+                --ac-secondary: #0f172a;
+                --ac-nav: #142b4a;
+                --ac-accent: #38bdf8;
+                --ac-bg: #f3f6fa;
+                --ac-border: #dce3ec;
+                --ac-text: #1e293b;
+                --ac-muted: #64748b;
+                --ac-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html, body {
+                min-height: 100vh;
+                margin: 0;
+                font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+                background-color: var(--ac-bg);
+                color: var(--ac-text);
+                display: flex;
+                flex-direction: column;
+            }
+
+            main {
+                flex: 1;
+            }
+
+            .navbar-autocare {
+                background: linear-gradient(90deg, var(--ac-secondary) 0%, var(--ac-nav) 100%);
+                padding: 14px 0;
+                box-shadow: 0 4px 18px rgba(15, 23, 42, 0.15);
+            }
+
+                .navbar-autocare .navbar-brand {
+                    font-size: 1.45rem;
+                    font-weight: 800;
+                    letter-spacing: -0.5px;
+                    color: #ffffff !important;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                .navbar-autocare .brand-icon {
+                    color: var(--ac-accent);
+                    font-size: 1.6rem;
+                }
+
+                .navbar-autocare .nav-link {
+                    color: #cbd5e1 !important;
+                    font-weight: 500;
+                    margin: 0 4px;
+                    padding: 8px 14px !important;
+                    border-radius: 8px;
+                    transition: all 0.2s ease;
+                }
+
+                    .navbar-autocare .nav-link:hover,
+                    .navbar-autocare .nav-link.active {
+                        color: #ffffff !important;
+                        background-color: rgba(255, 255, 255, 0.12);
+                    }
+
+            .btn-nav-login {
+                border: 1px solid #64748b;
+                color: #ffffff !important;
+                border-radius: 8px;
+                padding: 8px 18px !important;
+                font-weight: 600;
+            }
+
+                .btn-nav-login:hover {
+                    background-color: #ffffff;
+                    color: var(--ac-secondary) !important;
+                }
+
+            .btn-nav-register {
+                background-color: var(--ac-primary);
+                color: #ffffff !important;
+                border-radius: 8px;
+                padding: 8px 18px !important;
+                font-weight: 600;
+            }
+
+                .btn-nav-register:hover {
+                    background-color: #1d4ed8;
+                }
+
+            .auth-wrapper {
+                min-height: calc(100vh - 140px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 40px 16px;
+                background: radial-gradient(circle at 90% 10%, rgba(37, 99, 235, 0.08), transparent 35%), radial-gradient(circle at 10% 90%, rgba(56, 189, 248, 0.09), transparent 35%), var(--ac-bg);
+            }
+
+            .auth-card {
+                width: 100%;
+                max-width: 470px;
+                background-color: #ffffff;
+                border: 1px solid var(--ac-border);
+                border-radius: 18px;
+                box-shadow: var(--ac-shadow);
+                overflow: hidden;
+            }
+
+            .auth-card-header {
+                background: linear-gradient(120deg, #0f172a 0%, #172554 60%, #1e40af 100%);
+                color: #ffffff;
+                padding: 28px 32px;
+                text-align: center;
+            }
+
+            .auth-icon-circle {
+                width: 58px;
+                height: 58px;
+                margin: 0 auto 14px;
+                border-radius: 15px;
+                background: rgba(56, 189, 248, 0.16);
+                border: 1px solid rgba(125, 211, 252, 0.35);
+                color: var(--ac-accent);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.7rem;
+            }
+
+            .auth-card-header h1 {
+                font-size: 1.5rem;
+                font-weight: 800;
+                margin-bottom: 6px;
+                color: #ffffff;
+            }
+
+            .auth-card-header p {
+                font-size: 0.9rem;
+                color: #cbd5e1;
+                margin-bottom: 0;
+            }
+
+            .auth-card-body {
+                padding: 32px;
+            }
+
+            .form-label {
+                color: var(--ac-nav);
+                font-weight: 600;
+                font-size: 0.9rem;
+                margin-bottom: 6px;
+            }
+
+            .input-group-text {
+                background-color: #f8fafc;
+                border: 1px solid var(--ac-border);
+                color: var(--ac-muted);
+                border-radius: 9px 0 0 9px;
+            }
+
+            .form-control {
+                min-height: 45px;
+                border: 1px solid var(--ac-border);
+                border-radius: 9px;
+                color: var(--ac-text);
+                font-size: 0.95rem;
+            }
+
+            .input-group .form-control {
+                border-radius: 0 9px 9px 0;
+            }
+
+            .form-control:focus {
+                border-color: var(--ac-primary);
+                box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.18);
+            }
+
+            .btn-autocare {
+                background: linear-gradient(135deg, #2563eb 0%, #1769aa 100%);
+                border: none;
+                color: #ffffff;
+                min-height: 46px;
+                border-radius: 10px;
+                font-weight: 600;
+                font-size: 0.98rem;
+                transition: transform 0.15s ease, box-shadow 0.2s ease;
+            }
+
+                .btn-autocare:hover {
+                    color: #ffffff;
+                    transform: translateY(-1px);
+                    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+                }
+
+            .auth-links a {
+                color: var(--ac-primary);
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+                .auth-links a:hover {
+                    color: #1d4ed8;
+                    text-decoration: underline;
+                }
+
+            .footer-autocare {
+                background-color: var(--ac-secondary);
+                color: #cbd5e1;
+                padding: 22px 0;
+                font-size: 0.9rem;
+                margin-top: auto;
+            }
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-autocare">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-car-front-fill brand-icon"></i>
+                    <span>AutoCare</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#menuAutoCare" aria-controls="menuAutoCare"
+                        aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuAutoCare">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/#servicios">Servicios</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/#ventajas">Ventajas</a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="AreaPersonal">Mi Panel</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item text-light small me-2">
+                                <i class="bi bi-person-circle text-info me-1"></i>
+                                @User.Identity.Name
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-light px-3">
+                                        <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link btn-nav-login" asp-controller="Account" asp-action="Login">
+                                    Iniciar sesión
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link btn-nav-register" asp-controller="Account" asp-action="Register">
+                                    Registrarse
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-autocare">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <div>
+                <strong class="text-white">AutoCare</strong> &mdash; Sistema de Gestión y Mantenimiento Automotriz
+            </div>
+            <div class="small text-secondary">
+                &copy; @DateTime.Now.Year AutoCare Taller - Autenticación Segura
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

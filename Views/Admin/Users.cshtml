@@ -1,0 +1,42 @@
+@model List<UserManagementItemViewModel>
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+<h2>Gestión de Usuarios y Roles</h2>
+<table class="table table-bordered table-striped align-middle mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol actual</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.FullName</td>
+                <td>@u.Email</td>
+                <td>@u.Role</td>
+                <td>@(u.IsActive ? "Habilitada" : "Deshabilitada")</td>
+                <td>
+                    <form asp-action="UpdateUser" method="post" class="d-flex gap-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="userId" value="@u.UserId" />
+                        <select name="role" class="form-select form-select-sm" style="width:auto;">
+                            <option value="Cliente" selected="@(u.Role == "Cliente")">Cliente</option>
+                            <option value="Administrador" selected="@(u.Role == "Administrador")">Administrador</option>
+                        </select>
+                        <select name="isActive" class="form-select form-select-sm" style="width:auto;">
+                            <option value="true" selected="@u.IsActive">Habilitada</option>
+                            <option value="false" selected="@(!u.IsActive)">Deshabilitada</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Guardar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
